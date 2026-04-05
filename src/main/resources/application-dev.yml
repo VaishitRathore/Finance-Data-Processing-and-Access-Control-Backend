@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/finance_dashboard_dev
+    username: postgres
+    password: postgres
+
+  # More verbose logging in dev
+  jpa:
+    show-sql: true
+
+app:
+  admin:
+    # Dev admin password (override for local use)
+    password: admin123
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    task.demo: TRACE

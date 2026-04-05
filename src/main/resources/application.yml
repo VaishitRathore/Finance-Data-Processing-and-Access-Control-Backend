@@ -1,0 +1,72 @@
+spring:
+  application:
+    name: finance-dashboard
+
+  # =============================================
+  # PostgreSQL Datasource
+  # =============================================
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+
+  # =============================================
+  # JPA / Hibernate
+  # =============================================
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+  # =============================================
+  # Liquibase
+  # =============================================
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: 5000
+
+# =============================================
+# JWT Configuration
+# =============================================
+app:
+  jwt:
+    secret: bXlTdXBlclNlY3JldEtleUZvckp3dFRva2VuU2lnbmluZzI1NkJpdHNMb25n
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+
+  # Admin Seed User
+  admin:
+    email: admin@financedashboard.com
+    password: Admin@123
+    full-name: System Administrator
+
+# =============================================
+# Logging
+# =============================================
+logging:
+  level:
+    org.springframework.security: DEBUG
+    task.demo: DEBUG
+    org.hibernate.SQL: DEBUG
+
+# =============================================
+# Swagger / OpenAPI
+# =============================================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
